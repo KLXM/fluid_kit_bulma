@@ -1,0 +1,52 @@
+{
+    "name": "klxm/fluid_kit_bulma",
+    "description": "Example kit for fluid plus (REDAXO 6): page frame and ten elements built with the CSS framework Bulma, as a starting point for kits of your own",
+    "homepage": "https://github.com/KLXM/fluid_kit_bulma",
+    "type": "redaxo-addon",
+    "license": "MIT",
+    "keywords": [
+        "redaxo",
+        "redaxo-addon",
+        "redaxo6",
+        "fluid",
+        "kit",
+        "bulma"
+    ],
+    "authors": [
+        {
+            "name": "Thomas Skerbis",
+            "homepage": "https://github.com/skerbis",
+            "role": "Lead"
+        },
+        {
+            "name": "KLXM Crossmedia GmbH",
+            "homepage": "https://klxm.de"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/KLXM/fluid_kit_bulma/issues",
+        "source": "https://github.com/KLXM/fluid_kit_bulma"
+    },
+    "require": {
+        "php": "^8.5",
+        "redaxo/core": "^6.0@dev",
+        "klxm/fluid_plus": "^1.0@dev"
+    },
+    "conflict": {
+        "klxm/fluid": "<1.0.0-beta.52",
+        "klxm/fluid_plus": "<1.0.0-beta.34"
+    },
+    "autoload": {
+        "psr-4": {
+            "Klxm\\FluidKitBulma\\": "src/"
+        }
+    },
+    "extra": {
+        "redaxo": {
+            "addon-class": "Klxm\\FluidKitBulma\\FluidKitBulmaAddon"
+        },
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    }
+}

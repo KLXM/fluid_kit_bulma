@@ -1,0 +1,3 @@
+bulma.min.css: Bulma 1.0.4, https://bulma.io – unchanged file of the npm package "bulma".
+The MIT License (MIT), Copyright (c) 2023 Jeremy Thomas
+Full text: https://github.com/jgthms/bulma/blob/main/LICENSE
