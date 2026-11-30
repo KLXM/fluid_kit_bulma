@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.2 – 2026-11-30
+
+- `fluid-kit-bulma:site`: die Seiten sind in weiteren Sprachen offline und stehen nicht mehr in der Sitemap der anderen Domain.
+
 ## 1.0.0-beta.1 – 2026-11-30
 
 - Erste Fassung: Kit „Bulma“ mit Seitenrahmen, elf Elementen und einem eigenen Element („Meldung“), Design-Leiste mit den Variablen von Bulma, hell und dunkel.
