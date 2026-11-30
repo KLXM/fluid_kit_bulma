@@ -1,6 +1,6 @@
-# Bulma-Kit: das Einsteiger-Beispiel für fluid
+# Beispiel-Kit „Bulma“ für fluid
 
-Ein komplettes eigenes Kit für [fluid](https://github.com/KLXM/fluid) (REDAXO 6) mit dem CSS-Framework [Bulma](https://bulma.io). Klein, kommentiert, zum Nachbauen. Es braucht **nur fluid**, nicht fluid plus.
+Ein komplettes eigenes Kit für [fluid](https://github.com/KLXM/fluid) (REDAXO 6) mit dem CSS-Framework [Bulma](https://bulma.io). Das Beispiel für Einsteiger: klein, kommentiert, zum Nachbauen. Es braucht **nur fluid**, nicht fluid plus.
 
 Ansehen: https://bulma.fluid.klxm.de · Anleitung in acht Schritten: https://bulma.fluid.klxm.de/eigenes-kit/
 
