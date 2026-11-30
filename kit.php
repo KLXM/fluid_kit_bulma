@@ -2,18 +2,16 @@
 
 /*
  * Kit „Bulma“: what the style editor, the section settings and the text editor offer. Everything here are classes and
- * variables of Bulma – the content itself knows nothing about it and also appears in any other kit.
+ * variables of Bulma. The elements themselves are the classes in src/Module/.
  */
 
 use Redaxo\Core\Translation\I18n;
 
 $t = static fn (string $key): string => I18n::rawMsg('fluid_kit_bulma_' . $key);
-// A variant this kit has no view for: left out of the selection
-$without = static fn (string ...$variants): array => ['variants' => array_fill_keys($variants, false)];
 
 return [
     'label' => 'Bulma',
-    // The same keys as in NativeCSS, so sections keep their background when the kit changes
+    // Section settings: key => label, the CSS class is bg-{key} (css/kit.css)
     'backgrounds' => ['white' => $t('bg_white'), 'muted' => $t('bg_muted'), 'tint' => $t('bg_tint'), 'accent' => $t('bg_accent'), 'dark' => $t('bg_dark')],
     'dark_backgrounds' => ['dark'],
     'text' => [
@@ -24,12 +22,4 @@ return [
         'links' => ['button is-primary' => $t('button_primary'), 'button is-link is-light' => $t('button_light'), 'button' => $t('button_plain')],
     ],
     'design' => require __DIR__ . '/design.php',
-    'blocks' => [
-        'hero' => $without('fullbleed', 'cards', 'type', 'scale', 'collage', 'compare'),
-        'media_text' => $without('split', 'overlap', 'morph'),
-        'cards' => $without('overlay', 'reel', 'stack', 'scroll'),
-        'gallery' => $without('masonry', 'justified'),
-        'quote' => $without('reel', 'marquee', 'reveal'),
-        'cta' => $without('split', 'big'),
-    ],
 ];

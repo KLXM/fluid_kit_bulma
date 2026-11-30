@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-beta.4 – 2026-11-30
+
+- **Neu als Einsteiger-Beispiel:** Das Kit braucht nur noch fluid, nicht mehr fluid plus. Es bringt zwölf eigene Elemente mit, jedes eine kurze, kommentierte Klasse mit Feldern und `output()` wie ein Modul, dazu ein eigenes Template.
+- **Achtung:** Die Elemente heißen jetzt `bulma.…`, das Template `bulma`. Inhalte der früheren Fassung bitte mit `fluid-kit-bulma:site --domain=… --update` neu anlegen.
+- YForm, yrewrite und image_editor sind optional.
+
 ## 1.0.0-beta.3 – 2026-11-30
 
 - `fluid-kit-bulma:site` bricht nicht mehr mit einem Datenbankfehler ab (beta.2).

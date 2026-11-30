@@ -28,11 +28,10 @@ main:focus { outline: 0; }
 .bg-muted { background: var(--bulma-scheme-main-bis); }
 .bg-tint { background: hsl(var(--bulma-primary-h) var(--bulma-primary-s) var(--bulma-soft-l)); }
 .bg-tint { --bulma-text: var(--bulma-text-strong); color: var(--bulma-text-strong); }
-.bg-tint .bk-eyebrow { color: inherit; }
 .bg-accent { background: var(--bulma-primary); --bk-on: var(--bulma-primary-invert); }
 .bg-dark { background: hsl(var(--bulma-scheme-h) var(--bulma-scheme-s) 12%); --bk-on: hsl(var(--bulma-scheme-h) 10% 94%); }
 :is(.bg-accent, .bg-dark) { color: var(--bk-on); --bulma-text: var(--bk-on); --bulma-text-strong: var(--bk-on); --bulma-strong-color: var(--bk-on); --bulma-link-text: var(--bk-on); }
-:is(.bg-accent, .bg-dark) :is(.title, .title em, .subtitle, .bk-eyebrow, .content a:not(.button)) { color: inherit; }
+:is(.bg-accent, .bg-dark) :is(.title, .title em, .subtitle, .content a:not(.button)) { color: inherit; }
 /* surfaces within them keep their own colours */
 :is(.bg-accent, .bg-dark) :is(.card, .box, .notification, .input, .textarea, .bk-select select, .button) {
   --bulma-text: hsl(var(--bulma-text-h) var(--bulma-text-s) var(--bulma-text-l)); --bulma-text-strong: hsl(var(--bulma-text-h) var(--bulma-text-s) var(--bulma-text-strong-l)); --bulma-strong-color: var(--bulma-text-strong);
@@ -40,42 +39,22 @@ main:focus { outline: 0; }
 }
 :is(.bg-accent, .bg-dark) :is(.card, .box) .title { color: var(--bulma-text-strong); }
 
-.bk-head { max-width: 48rem; }
-.bk-head.has-text-centered { margin-inline: auto; }
+.bk-head, .bk-text { max-width: 48rem; }
 .title + .subtitle { margin-top: .75rem; }
-.bk-eyebrow { margin-bottom: .5rem; font-size: var(--bulma-size-small); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: hsl(var(--bulma-primary-h) var(--bulma-primary-s) var(--bulma-primary-on-scheme-l)); }
-.notification.is-primary :is(.bk-eyebrow, .title, .subtitle, .title em) { color: inherit; }
-.bk-measure-narrow { max-width: 38rem; } .bk-measure-normal { max-width: 48rem; } .bk-measure-wide { max-width: 64rem; }
-.bk-columns { columns: 20rem; column-gap: 3rem; }
-.bk-dropcap > p:first-of-type::first-letter { float: left; margin-right: .1em; font-size: 3.4em; font-weight: 700; line-height: .85; }
-.bk-checks { margin-block: 1.25rem; display: grid; gap: .5rem; }
-.bk-checks li { display: flex; gap: .6rem; align-items: baseline; }
-.bk-checks .ico { flex: none; translate: 0 .15em; color: hsl(var(--bulma-primary-h) var(--bulma-primary-s) var(--bulma-primary-on-scheme-l)); }
-.has-text-centered .bk-checks { justify-content: center; }
-.ico { width: 1em; height: 1em; fill: currentColor; }
 
 .image img { object-fit: cover; }
 .image.bk-round img { border-radius: var(--bulma-radius-large); }
 .bk-empty { min-height: 8rem; border-radius: var(--bulma-radius-large); background: var(--bulma-background); }
-.bk-empty .has-ratio, .bk-empty > span { display: grid; place-items: center; min-height: 8rem; color: var(--bulma-text-weak); }
 
-.grid.bk-cards { grid-template-columns: repeat(auto-fit, minmax(var(--bulma-grid-column-min), 1fr)); }
+.grid.bk-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .bk-card { position: relative; display: flex; flex-direction: column; height: 100%; }
 .bk-card .card-content { flex: 1; }
-.bk-card.is-featured { outline: 2px solid var(--bulma-primary); }
 .bk-card .title { margin-bottom: .5rem; }
 .bk-cover-link { color: inherit; }
 .bk-cover-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--bulma-card-radius); }
 .bk-card:has(.bk-cover-link:hover) { box-shadow: 0 .75em 1.5em -.25em hsl(var(--bulma-shadow-h) var(--bulma-shadow-s) var(--bulma-shadow-l) / .18); }
-.bk-media { width: 8rem; }
 .bk-zoom { display: block; cursor: zoom-in; }
 .bk-quote { max-width: 52rem; margin-inline: auto; }
-.bk-quote .media { border: 0; }
-.bk-quote-box { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
-.bk-cta { padding: 2.5rem; }
-/* coloured band on a coloured section: the section is the band */
-.bg-accent > .container > .bk-cta.notification { padding: 0; background: none; }
-.bg-accent .notification.is-primary { --bulma-text: var(--bk-on); }
 .bk-details + .bk-details { margin-top: .75rem; }
 .bk-details summary { list-style: none; cursor: pointer; }
 .bk-details summary::-webkit-details-marker { display: none; }

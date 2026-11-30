@@ -7,7 +7,6 @@ use Klxm\Fluid\FluidAddon;
 use Klxm\FluidKitBulma\BulmaKit;
 use Klxm\FluidKitBulma\FluidKitBulmaAddon;
 use Klxm\FluidKitBulma\KitPerDomain;
-use Klxm\FluidPlus\Kit\Native\NativeKit;
 use Redaxo\Core\Cache;
 use Redaxo\Core\Console\AbstractCommand;
 use Redaxo\Core\Content\ArticleRevision;
@@ -23,6 +22,7 @@ use Yakamara\YRewrite\YRewrite;
 use function array_map;
 use function array_unique;
 use function array_values;
+use function class_exists;
 use function dirname;
 use function in_array;
 use function is_array;
@@ -46,13 +46,17 @@ final class SiteCommand extends AbstractCommand
 
             return self::FAILURE;
         }
+        if (!class_exists(YRewrite::class)) {
+            $io->error('A domain of its own needs yakamara/yrewrite. Without it: choose the kit in the website settings and the template "Bulma" for your pages.');
+
+            return self::FAILURE;
+        }
         $addon = FluidKitBulmaAddon::instance();
         /** @var list<array<string, mixed>> $pages */
         $pages = (static fn (string $file): array => (array) require $file)(dirname(__DIR__, 2) . '/demo/pages.php');
         $lang = Language::getStartId();
         /** @var array<string, int> $ids slug => id of an earlier run */
         $ids = (array) $addon->getConfig('pages', []);
-        NativeKit::instance()->definition();
 
         $new = [];
         foreach ($pages as $i => $page) {
@@ -63,12 +67,12 @@ final class SiteCommand extends AbstractCommand
             // the first page is the mount point, the others are below it
             $parent = 0 === $i ? null : $ids[(string) ($page['parent'] ?? $pages[0]['slug'])];
             $ids[$slug] = CategoryHandler::add(['parent_id' => $parent, 'priority' => 99, 'name' => (string) $page['title'], 'status' => 1])->id;
-            Sql::factory()->setQuery('UPDATE rex_article_translation SET template = ?, status = 1 WHERE article_id = ? AND language_id = ?', ['fluid', $ids[$slug], $lang]);
             $new[] = $slug;
         }
         $addon->setConfig('pages', $ids);
         // the website has one language: offline in the others, where yrewrite would list the pages under another domain
         foreach ($ids as $id) {
+            Sql::factory()->setQuery('UPDATE rex_article_translation SET template = ?, status = 1 WHERE article_id = ? AND language_id = ?', ['bulma', $id, $lang]);
             Sql::factory()->setQuery('UPDATE rex_article_translation SET status = 0 WHERE article_id = ? AND language_id <> ?', [$id, $lang]);
         }
 
@@ -118,7 +122,7 @@ final class SiteCommand extends AbstractCommand
             return is_string($v) && str_starts_with($v, 'slug:') ? 'redaxo://' . $ids[substr($v, 5)] : $v;
         };
         foreach (array_unique([ArticleRevision::LIVE, FluidAddon::revision()]) as $revision) {
-            ContentHandler::addSlice($article, $lang, 1, (string) ($block['module'] ?? 'fluid.' . $block['type']), BlockModule::store($map($block['data'] ?? []), $tunes + ($block['tunes'] ?? [])), revision: $revision);
+            ContentHandler::addSlice($article, $lang, 1, 'bulma.' . $block['type'], BlockModule::store($map($block['data'] ?? []), $tunes + ($block['tunes'] ?? [])), revision: $revision);
         }
     }
 }

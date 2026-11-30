@@ -2,32 +2,29 @@
 
 namespace Klxm\FluidKitBulma\Module;
 
-use Klxm\Fluid\BlockModule;
 use Klxm\Fluid\Field\AsFluidBlock;
 use Klxm\Fluid\Field\Choice;
 use Klxm\Fluid\Field\Text;
 use Klxm\Fluid\Field\Textarea;
-use Klxm\Fluid\Kit;
-use Klxm\FluidKitBulma\BulmaKit;
+use Klxm\FluidKitBulma\Element;
 use Override;
 use Redaxo\Core\Content\AsModule;
 use Redaxo\Core\Translation\Translatable;
 
-use function nl2br;
 use function Redaxo\Core\View\escape;
+use function nl2br;
 
 /**
- * An element of the kit itself, without a view file: fields and output() in one class, like any module of REDAXO.
- * It belongs to this kit ({@see kit()}) and is offered only on websites that use it.
+ * 1. The smallest element: two fields and output(), like any module of REDAXO. edit() makes a text editable on the page.
  */
-#[AsModule('fluid_kit_bulma.notice', new Translatable('fluid_kit_bulma_notice'))]
-#[AsFluidBlock(icon: 'info', group: new Translatable('fluid_block_group_content'), help: new Translatable('fluid_kit_bulma_notice_help'), nestable: true)]
-final class Notice extends BlockModule
+#[AsModule('bulma.notice', new Translatable('fluid_kit_bulma_notice'))]
+#[AsFluidBlock(icon: 'info', group: new Translatable('fluid_block_group_content'), nestable: true)]
+final class Notice extends Element
 {
-    #[Text(new Translatable('fluid_kit_bulma_notice_title'), maxLength: 120)]
+    #[Text(new Translatable('fluid_field_title'), maxLength: 110)]
     public string $title = '';
 
-    #[Textarea(new Translatable('fluid_kit_bulma_notice_text'))]
+    #[Textarea(new Translatable('fluid_field_text'))]
     public string $text = '';
 
     #[Choice(new Translatable('fluid_kit_bulma_notice_kind'), choices: [
@@ -37,12 +34,6 @@ final class Notice extends BlockModule
         'danger' => new Translatable('fluid_kit_bulma_notice_danger'),
     ])]
     public string $kind = 'info';
-
-    #[Override]
-    public static function kit(): Kit
-    {
-        return BulmaKit::instance();
-    }
 
     #[Override]
     public function output(): string

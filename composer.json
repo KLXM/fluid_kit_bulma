@@ -1,6 +1,6 @@
 {
     "name": "klxm/fluid_kit_bulma",
-    "description": "Example kit for fluid plus (REDAXO 6): page frame and ten elements built with the CSS framework Bulma, as a starting point for kits of your own",
+    "description": "Beginner example for fluid (REDAXO 6): a complete kit of your own with the CSS framework Bulma – template, twelve elements, design values",
     "homepage": "https://github.com/KLXM/fluid_kit_bulma",
     "type": "redaxo-addon",
     "license": "MIT",
@@ -30,11 +30,15 @@
     "require": {
         "php": "^8.5",
         "redaxo/core": "^6.0@dev",
-        "klxm/fluid_plus": "^1.0@dev"
+        "klxm/fluid": "^1.0@dev"
     },
     "conflict": {
-        "klxm/fluid": "<1.0.0-beta.52",
-        "klxm/fluid_plus": "<1.0.0-beta.34"
+        "klxm/fluid": "<1.0.0-beta.52"
+    },
+    "suggest": {
+        "yakamara/yrewrite": "Several websites with different kits in one installation",
+        "yakamara/yform": "Element for forms",
+        "klxm/image_editor": "Images in matching sizes"
     },
     "autoload": {
         "psr-4": {

@@ -11,6 +11,7 @@ use Yakamara\YRewrite\YRewrite;
 
 use function array_map;
 use function array_values;
+use function class_exists;
 use function in_array;
 
 /**
@@ -45,6 +46,9 @@ final class KitPerDomain
     /** Domain of the website; in the backend that of the article being edited */
     private static function domain(): ?Domain
     {
+        if (!class_exists(YRewrite::class)) {
+            return null;
+        }
         $article = Core::isBackend() ? Request::get('article_id', 'int', 0) : 0;
 
         return $article > 0 ? YRewrite::getDomainByArticleId($article) : YRewrite::getCurrentDomain();

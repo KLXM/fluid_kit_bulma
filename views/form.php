@@ -3,39 +3,42 @@
 use Klxm\Fluid\Block;
 use Klxm\Fluid\Data\BuiltForm;
 use Klxm\Fluid\Data\YFormBridge;
-use Klxm\Fluid\Legal\Legal;
 use Redaxo\Core\Content\Article;
-use Redaxo\Core\Translation\I18n;
 use Yakamara\YForm\Form\Definition\Forms;
+use Yakamara\YForm\Form\Theme\Theme;
+
+use function Redaxo\Core\View\escape;
 
 /**
- * Form from YForm with Bulma's form classes (bulma_form_theme()): single · split (head beside the form).
- * @var Block $b  @var array $d
+ * Output of the element „Formular“ as a view: $b = element (edit(), titleId()), $d = values of its fields.
+ *
+ * @var Block $b
+ * @var array<string, mixed> $d
  */
-$split = 'split' === $b->variant();
-$def = YFormBridge::formDefinition((string) ($d['form'] ?? ''));
-if (!$def && YFormBridge::available() && [] !== (array) ($d['fields'] ?? [])) {
-    $def = BuiltForm::make($b->id, $d, Article::getCurrent());
-}
 $form = '';
-if ($def) {
+if ([] !== (array) ($d['fields'] ?? [])) {
+    $settings = $d + ['mode' => '' !== trim((string) ($d['mail_to'] ?? '')) ? 'save_mail' : 'save'];
+    // YForm with Bulma's class names
     $before = Forms::$defaultTheme;
-    Forms::$defaultTheme = bulma_form_theme();
+    Forms::$defaultTheme = new Theme(
+        form: 'bk-form', group: 'field', groupInvalid: 'is-invalid', label: 'label', control: 'input', staticControl: 'input is-static', controlInvalid: 'is-danger',
+        select: 'bk-select', checkWrapper: 'bk-check', checkInput: '', checkLabel: 'checkbox', radioWrapper: 'bk-check', help: 'help', error: 'help is-danger',
+        row: 'columns is-multiline', column: 'column is-%d', fieldset: 'field', legend: 'label', buttons: 'field', submit: 'button is-primary', secondary: 'button is-light',
+        buttonSmall: 'is-small', alertError: 'notification is-danger is-light', alertSuccess: 'notification is-success is-light',
+    );
     try {
-        $form = YFormBridge::runForm($def);
+        $form = YFormBridge::runForm(BuiltForm::make($b->id, $settings, Article::getCurrent()));
     } finally {
         Forms::$defaultTheme = $before;
     }
-} elseif (is_editing()) {
-    $form = '<p class="notification is-light">' . e(I18n::rawMsg(YFormBridge::available() ? 'fluid_kit_form_empty' : 'fluid_kit_needs_yform')) . '</p>';
 }
-$note = trim((string) ($d['note'] ?? ''));
-$privacy = '' !== $form ? Legal::url('privacy') : '';
-$form .= ('' !== $note || (is_editing() && $def) ? '<p class="help"' . $b->edit('note', 'lines') . '>' . nl2br(e($note), false) . '</p>' : '')
-    . ('' !== $privacy ? '<p class="help"><a href="' . e($privacy) . '">' . e(lt('Datenschutzhinweise')) . '</a></p>' : '');
 ?>
 <div class="container">
-  <?php if ($split): ?>
-  <div class="columns is-variable is-6"><div class="column is-5"><?= bulma_head($b) ?></div><div class="column"><?= $form ?></div></div>
-  <?php else: ?><?= bulma_head($b) ?><?= $form ?><?php endif ?>
+  <div class="columns is-variable is-6">
+    <div class="column is-5">
+      <h2 id="<?= escape($b->titleId()) ?>" class="title is-2"<?= $b->edit('title') ?>><?= escape((string) ($d['title'] ?? '')) ?></h2>
+      <p class="subtitle is-5"<?= $b->edit('intro', 'lines') ?>><?= nl2br(escape((string) ($d['intro'] ?? '')), false) ?></p>
+    </div>
+    <div class="column"><?= $form ?></div>
+  </div>
 </div>

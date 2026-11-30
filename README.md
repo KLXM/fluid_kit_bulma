@@ -1,10 +1,35 @@
-# Beispiel-Kit „Bulma“ für fluid plus
+# Bulma-Kit: das Einsteiger-Beispiel für fluid
 
-Ein Kit für [fluid plus](https://github.com/KLXM/fluid_plus) (REDAXO 6) mit dem CSS-Framework [Bulma](https://bulma.io). Es zeigt, dass fluid nicht an ein Framework gebunden ist: dieselben Inhalte und Felder, derselbe Editor, anderes Markup und CSS.
+Ein komplettes eigenes Kit für [fluid](https://github.com/KLXM/fluid) (REDAXO 6) mit dem CSS-Framework [Bulma](https://bulma.io). Klein, kommentiert, zum Nachbauen. Es braucht **nur fluid**, nicht fluid plus.
 
-**Kompatibel mit [fluid](https://github.com/KLXM/fluid).** Das ist ein Beispiel mit elf Elementen und keine vollständige Auswahl. Die bringt das Kit NativeCSS in fluid plus mit. Ansehen: https://bulma.fluid.klxm.de
+Ansehen: https://bulma.fluid.klxm.de · Anleitung in acht Schritten: https://bulma.fluid.klxm.de/eigenes-kit/
 
 ![Startseite der Demo](docs/screenshots/start.jpg)
+
+## Wer ein Modul schreiben kann, kann das auch
+
+Ein Element ist ein Modul: Felder und `output()` in einer Klasse. fluid macht es auf der Website bearbeitbar. Eine View-Datei ist möglich, aber nicht nötig.
+
+## Lesen in dieser Reihenfolge
+
+| | Datei | Was sie zeigt |
+|---|---|---|
+| | `src/BulmaKit.php` | das Kit anmelden, CSS laden |
+| 1 | `src/Module/Notice.php` | das kleinste Element |
+| 2 | `src/Module/Prose.php` | formatierter Text |
+| 3 | `src/Module/Cta.php` | Link und Button |
+| 4 | `src/Module/Quote.php` | leere Felder weglassen |
+| 5 | `src/Module/MediaText.php` | Bild und Auswahl |
+| 6 | `src/Module/Hero.php` | Darstellungen (Varianten) |
+| 7 | `src/Module/Faq.php` | Liste mit Einträgen |
+| 8 | `src/Module/Cards.php` | Karten im Raster |
+| 9 | `src/Module/Gallery.php` | Galerie mit Großansicht |
+| 10 | `src/Module/Code.php` | Text sicher ausgeben |
+| 11 | `src/Module/Columns.php` | Spalten, fertig aus fluid |
+| 12 | `src/Module/Form.php` | Formular mit YForm, Ausgabe als View-Datei |
+| | `src/BulmaTemplate.php` | Seitenrahmen und Menü |
+| | `kit.php`, `design.php` | Hintergründe, Textformate, Design-Leiste |
+| | `assets/css/kit.css` | das wenige, das Bulma fehlt |
 
 ## Installation
 
@@ -13,38 +38,16 @@ composer require klxm/fluid_kit_bulma:1.x-dev
 php bin/console migrate
 ```
 
-Danach steht „Bulma“ in den Website-Einstellungen unter „Kit“. Nur für eine Domain (Demo-Website mit eigenem Bereich im Strukturbaum):
+Danach in den Website-Einstellungen das Kit „Bulma“ und für die Seiten das Template „Bulma“ wählen.
+
+Als Website auf eigener Domain mit Beispielinhalten (braucht yrewrite; das Kit gilt dann nur dort):
 
 ```bash
 php bin/console fluid-kit-bulma:site --domain=bulma.example.org
 ```
 
-## Was drin ist
-
-| | |
-|---|---|
-| Elemente | Einstieg, Text, Text & Bild, Karten, Spalten, Galerie, FAQ, Zitat, Aufruf, Code, Formular |
-| Eigenes Element | Meldung (`src/Module/Notice.php`) |
-| Seitenrahmen | `template.view.php`: Navigation, Sprachen, Fuß |
-| Design | `design.php`: Haupt- und Linkfarbe, Grautöne, hell/dunkel, Schrift, Ecken |
-| CSS | `bulma.min.css` 1.0.4 unverändert, dazu `kit.css` |
-
-## Ein eigenes Kit
-
-1. Klasse mit `#[AsFluidKit('meinkit', 'Mein Kit')]`, die `Klxm\Fluid\Kit` erweitert (`src/BulmaKit.php`).
-2. `kit.php`: Hintergründe, Textformate, Design, Varianten. Varianten, die das Kit nicht ausgibt, mit `false` weglassen.
-3. Elemente. Zwei Wege:
-   - **wie ein Modul:** Felder und `output()` in einer Klasse, ohne View-Datei (`src/Module/Notice.php`).
-   - **View:** eine Datei `views/{typ}.php` gibt ein Element von fluid plus in deinem Markup aus. `$d` sind die Werte, `$b->edit('feld')` macht die Stelle bearbeitbar. Elemente, die das Kit nicht ausgibt, bietet der Editor nicht an.
-4. `template.view.php` für den Seitenrahmen.
-
-## Kit je Domain
-
-```php
-Extension::register('FLUID_KIT', static fn (ExtensionPoint $ep): string =>
-    'bulma.example.org' === YRewrite::getCurrentDomain()?->getName() ? 'bulma' : $ep->subject);
-```
+Optional: `yakamara/yrewrite` (mehrere Domains), `yakamara/yform` (Formular), `klxm/image_editor` (Bilder in passenden Größen).
 
 ## Lizenz
 
-MIT. Bulma: MIT, Jeremy Thomas.
+MIT. Bulma 1.0.4 liegt unverändert bei: MIT, Jeremy Thomas.
