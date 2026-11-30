@@ -1,4 +1,4 @@
-# Beispiel-Kit „Bulma“ für fluid plus
+# Beispiel-Kit „Bulma“ für fluid
 
 Ein Kit für [fluid plus](https://github.com/KLXM/fluid_plus) (REDAXO 6) mit dem CSS-Framework [Bulma](https://bulma.io). Es zeigt, dass fluid nicht an ein Framework gebunden ist: dieselben Inhalte und Felder, derselbe Editor, anderes Markup und CSS.
 
