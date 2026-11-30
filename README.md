@@ -4,6 +4,8 @@ Ein Kit für [fluid plus](https://github.com/KLXM/fluid_plus) (REDAXO 6) mit dem
 
 **Kompatibel mit [fluid](https://github.com/KLXM/fluid).** Das ist ein Beispiel mit elf Elementen und keine vollständige Auswahl. Die bringt das Kit NativeCSS in fluid plus mit. Ansehen: https://bulma.fluid.klxm.de
 
+![Startseite der Demo](docs/screenshots/start.jpg)
+
 ## Installation
 
 ```bash
