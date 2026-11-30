@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.3 – 2026-11-30
+
+- `fluid-kit-bulma:site` bricht nicht mehr mit einem Datenbankfehler ab (beta.2).
+- README mit Bildschirmfoto.
+
 ## 1.0.0-beta.2 – 2026-11-30
 
 - `fluid-kit-bulma:site`: die Seiten sind in weiteren Sprachen offline und stehen nicht mehr in der Sitemap der anderen Domain.

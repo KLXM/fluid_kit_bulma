@@ -70,7 +70,6 @@ final class SiteCommand extends AbstractCommand
         // the website has one language: offline in the others, where yrewrite would list the pages under another domain
         foreach ($ids as $id) {
             Sql::factory()->setQuery('UPDATE rex_article_translation SET status = 0 WHERE article_id = ? AND language_id <> ?', [$id, $lang]);
-            Sql::factory()->setQuery('UPDATE rex_category_translation SET status = 0 WHERE category_id = ? AND language_id <> ?', [$id, $lang]);
         }
 
         foreach ($pages as $page) {
