@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.5 – unveröffentlicht
+
+- An den REDAXO-Core angepasst (#6906, typisierte Extension Points für Start, Ausgabe und Sitzung): `Redaxo\Core\Cache\Cache` statt `Redaxo\Core\Cache`. **Verlangt** REDAXO-Core 6.x ab #6906.
+
 ## 1.0.0-beta.4 – 2026-11-30
 
 - **Neu als Einsteiger-Beispiel:** Das Kit braucht nur noch fluid, nicht mehr fluid plus. Es bringt zwölf eigene Elemente mit, jedes eine kurze, kommentierte Klasse mit Feldern und `output()` wie ein Modul, dazu ein eigenes Template.

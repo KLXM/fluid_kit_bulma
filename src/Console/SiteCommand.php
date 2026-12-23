@@ -7,7 +7,7 @@ use Klxm\Fluid\FluidAddon;
 use Klxm\FluidKitBulma\BulmaKit;
 use Klxm\FluidKitBulma\FluidKitBulmaAddon;
 use Klxm\FluidKitBulma\KitPerDomain;
-use Redaxo\Core\Cache;
+use Redaxo\Core\Cache\Cache;
 use Redaxo\Core\Console\AbstractCommand;
 use Redaxo\Core\Content\ArticleRevision;
 use Redaxo\Core\Content\CategoryHandler;
