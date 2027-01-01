@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.0.0-beta.6 – 2027-01-01
 
 - Barrierefrei: `kit.php` nennt die Klasse für versteckten Text (`sr_only` = `is-sr-only`), Seiten ohne `h1` bekommen eine versteckte Überschrift mit dem Seitennamen, der Zoom-Link der Galerie heißt „Bild vergrößern“.
 - `fluid-kit-bulma:site` ohne `--domain` legt die Beispielseiten als Haupt-Website an (Startseite und Menü auf oberster Ebene, Kit „Bulma“ für die Website) – für frische Installationen nur mit fluid (`install-dev.sh --bulma`).
