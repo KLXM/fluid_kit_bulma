@@ -65,6 +65,11 @@ Die Seite „Formular“ entsteht nur mit YForm.
 
 Optional: `yakamara/yrewrite` (mehrere Domains), `yakamara/yform` (Formular), `klxm/image_editor` (Bilder in passenden Größen).
 
+## Herkunft der Bilder
+
+Foto Wohnzimmer: Curtis Adams, [Pexels](https://www.pexels.com/photo/empty-living-room-6835103/) (Pexels-Lizenz);
+Filmbild aus der Demo von [NativeCSS](https://github.com/skerbis/nativecss) (MIT); Screenshots © KLXM Crossmedia (MIT).
+
 ## Lizenz
 
 MIT. Bulma 1.0.4 liegt unverändert bei: MIT, Jeremy Thomas.
