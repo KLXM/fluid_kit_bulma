@@ -17,7 +17,7 @@ return [
             ['title' => 'Nur fluid nötig', 'text' => 'Core und fluid reichen. YForm, yrewrite und der Bild-Editor sind möglich, aber kein Muss.', 'link' => 'slug:eigenes-kit'],
         ]]],
         ['type' => 'media_text', 'data' => ['title' => 'Bearbeiten auf der Website', 'text' => '<p>Texte direkt auf der Seite, Elemente per Drag-and-drop, Felder in der Seitenleiste. Das bringt fluid für jedes Kit mit.</p>', 'image' => 'fluid-module-leiste2.jpg', 'side' => 'right']],
-        ['type' => 'media_text', 'data' => ['title' => 'Ein REDAXO, zwei Websites', 'text' => '<p>Diese Website läuft in derselben Installation wie fluid.klxm.de. yrewrite gibt ihr eine Domain, ein kleiner Extension Point das Kit.</p>', 'image' => 'fluid-yrewrite-seite.jpg', 'side' => 'left', 'button_label' => 'Kit je Domain', 'button_link' => 'slug:eigenes-kit']],
+        ['type' => 'media_text', 'data' => ['title' => 'Ein REDAXO, zwei Websites', 'text' => '<p>Mehrere Websites in einer Installation: yrewrite gibt jeder eine Domain, ein kleiner Extension Point wählt das Kit.</p>', 'image' => 'fluid-yrewrite-seite.jpg', 'side' => 'left', 'button_label' => 'Kit je Domain', 'button_link' => 'slug:eigenes-kit']],
         ['type' => 'cta', 'data' => ['title' => 'Lust auf ein eigenes?', 'text' => 'In acht Schritten vom leeren Ordner zum Kit.', 'button_label' => 'Eigenes Kit bauen', 'button_link' => 'slug:eigenes-kit']],
     ]],
     ['slug' => 'elemente', 'title' => 'Elemente', 'menu' => true, 'description' => 'Alle Elemente des Bulma-Kits, vom einfachsten zum größten.', 'blocks' => [

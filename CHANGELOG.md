@@ -1,5 +1,11 @@
 # Changelog
 
+## Unveröffentlicht
+
+- `fluid-kit-bulma:site` ohne `--domain` legt die Beispielseiten als Haupt-Website an (Startseite und Menü auf oberster Ebene, Kit „Bulma“ für die Website) – für frische Installationen nur mit fluid (`install-dev.sh --bulma`).
+- Die Bilder der Beispielseiten kommen mit (`demo/media`) und landen beim Anlegen im Medienpool, fehlende werden ergänzt.
+- Seiten mit Elementen, deren AddOn fehlt (Formular ohne YForm), werden ausgelassen; ohne yrewrite keine SEO-Felder.
+
 ## 1.0.0-beta.5 – 2026-12-23
 
 - An den REDAXO-Core angepasst (#6906, typisierte Extension Points für Start, Ausgabe und Sitzung): `Redaxo\Core\Cache\Cache` statt `Redaxo\Core\Cache`. **Verlangt** REDAXO-Core 6.x ab #6906.

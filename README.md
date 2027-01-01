@@ -33,6 +33,15 @@ Ein Element ist ein Modul: Felder und `output()` in einer Klasse. fluid macht es
 
 ## Installation
 
+Am schnellsten mit dem Installer von fluid – frisches REDAXO 6, nur fluid, dieses Kit und die Beispielseiten:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/KLXM/fluid/main/install-dev.sh
+bash install-dev.sh meine-seite --bulma
+```
+
+In ein bestehendes Projekt:
+
 ```bash
 composer require klxm/fluid_kit_bulma:1.x-dev
 php bin/console migrate
@@ -40,11 +49,19 @@ php bin/console migrate
 
 Danach in den Website-Einstellungen das Kit „Bulma“ und für die Seiten das Template „Bulma“ wählen.
 
-Als Website auf eigener Domain mit Beispielinhalten (braucht yrewrite; das Kit gilt dann nur dort):
+Die Beispielseiten samt Bildern anlegen – als Haupt-Website (Startseite und Menü auf oberster Ebene):
+
+```bash
+php bin/console fluid-kit-bulma:site
+```
+
+Oder als Website auf eigener Domain neben anderen (braucht yrewrite; das Kit gilt dann nur dort):
 
 ```bash
 php bin/console fluid-kit-bulma:site --domain=bulma.example.org
 ```
+
+Die Seite „Formular“ entsteht nur mit YForm.
 
 Optional: `yakamara/yrewrite` (mehrere Domains), `yakamara/yform` (Formular), `klxm/image_editor` (Bilder in passenden Größen).
 
