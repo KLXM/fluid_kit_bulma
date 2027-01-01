@@ -11,6 +11,8 @@ $t = static fn (string $key): string => I18n::rawMsg('fluid_kit_bulma_' . $key);
 
 return [
     'label' => 'Bulma',
+    // Bulma's class for visually hidden text (notices fluid adds for accessibility, e.g. „opens in a new tab“)
+    'sr_only' => 'is-sr-only',
     // Section settings: key => label, the CSS class is bg-{key} (css/kit.css)
     'backgrounds' => ['white' => $t('bg_white'), 'muted' => $t('bg_muted'), 'tint' => $t('bg_tint'), 'accent' => $t('bg_accent'), 'dark' => $t('bg_dark')],
     'dark_backgrounds' => ['dark'],

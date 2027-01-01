@@ -43,7 +43,9 @@ final class Gallery extends Element
             }
             $image = Html::image($item->image, '4:3', '(min-width: 769px) 33vw, 50vw', 'bk-round');
             $images .= '<li class="cell">'
-                . (Editing::active() ? $image : '<a class="bk-zoom" href="' . escape($item->image->getUrl()) . '" data-caption="' . escape($item->caption) . '">' . $image . '</a>')
+                . (Editing::active() ? $image : '<a class="bk-zoom" href="' . escape($item->image->getUrl()) . '" data-caption="' . escape($item->caption) . '">' . $image
+                    // the link needs a name even if the image is decorative or has no alt text (WCAG F89)
+                    . '<span class="is-sr-only">' . escape(Html::text('zoom')) . '</span></a>')
                 . '<p class="is-size-7 mt-1"' . $this->edit("items.$i.caption") . '>' . escape($item->caption) . '</p></li>';
         }
 

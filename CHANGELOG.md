@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Barrierefrei: `kit.php` nennt die Klasse für versteckten Text (`sr_only` = `is-sr-only`), Seiten ohne `h1` bekommen eine versteckte Überschrift mit dem Seitennamen, der Zoom-Link der Galerie heißt „Bild vergrößern“.
 - `fluid-kit-bulma:site` ohne `--domain` legt die Beispielseiten als Haupt-Website an (Startseite und Menü auf oberster Ebene, Kit „Bulma“ für die Website) – für frische Installationen nur mit fluid (`install-dev.sh --bulma`).
 - Die Bilder der Beispielseiten kommen mit (`demo/media`) und landen beim Anlegen im Medienpool, fehlende werden ergänzt.
 - Seiten mit Elementen, deren AddOn fehlt (Formular ohne YForm), werden ausgelassen; ohne yrewrite keine SEO-Felder.

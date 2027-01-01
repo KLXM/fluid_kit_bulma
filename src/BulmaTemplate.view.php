@@ -5,6 +5,7 @@
  */
 
 use Klxm\Fluid\Address;
+use Klxm\Fluid\Editing;
 use Klxm\Fluid\KitHead;
 use Klxm\Fluid\Legal\Legal;
 use Klxm\Fluid\Settings;
@@ -19,6 +20,10 @@ use function Redaxo\Core\View\escape;
 return static function (ArticleContent $content): void {
     $article = $content->article;
     $main = $content->renderContent();
+    // every page has one h1 (WCAG 1.3.1, 2.4.6): without an intro element the page name, visually hidden
+    if (!preg_match('~<h1[\s>]~i', $main) && !Editing::active()) {
+        $main = '<h1 class="is-sr-only">' . escape($article->name) . '</h1>' . $main;
+    }
     $root = BulmaTemplate::root();
     $name = $root->name ?? Settings::name(true);
     $home = Article::get(BulmaTemplate::startId());
